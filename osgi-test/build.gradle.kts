@@ -27,7 +27,7 @@ dependencies {
   // Provides the io.opentelemetry.api.* packages the semconv bundles import, as an OSGi bundle.
   testImplementation("io.opentelemetry:opentelemetry-api:$osgiOtelApiVersion")
 
-  testImplementation("org.osgi:org.osgi.test.junit5:1.3.0")
+  testImplementation("org.osgi:org.osgi.test.junit5:1.4.0")
   // Provided by the OSGi framework at runtime.
   testCompileOnly("org.osgi:osgi.core:8.0.0")
 

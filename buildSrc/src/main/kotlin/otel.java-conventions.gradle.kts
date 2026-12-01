@@ -158,7 +158,7 @@ dependencies {
 
 testing {
   suites.withType(JvmTestSuite::class).configureEach {
-    useJUnitJupiter("5.14.4")
+    useJUnitJupiter("5.14.5")
 
     dependencies {
       implementation(project(project.path))
