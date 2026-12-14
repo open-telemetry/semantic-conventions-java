@@ -1,2 +1,17 @@
-Comparing source compatibility of opentelemetry-semconv-1.45.0-SNAPSHOT.jar against opentelemetry-semconv-1.45.0.jar
-No changes.
+Comparing source compatibility of opentelemetry-semconv-1.46.0-SNAPSHOT.jar against opentelemetry-semconv-1.45.0.jar
+***  MODIFIED CLASS: PUBLIC STATIC FINAL io.opentelemetry.semconv.HttpAttributes$HttpRequestMethodValues  (not serializable)
+	===  CLASS FILE FORMAT VERSION: 52.0 <- 52.0
+	+++  NEW FIELD: PUBLIC(+) STATIC(+) FINAL(+) java.lang.String QUERY
+***  MODIFIED CLASS: PUBLIC FINAL io.opentelemetry.semconv.SchemaUrls  (not serializable)
+	===  CLASS FILE FORMAT VERSION: 52.0 <- 52.0
+	+++  NEW FIELD: PUBLIC(+) STATIC(+) FINAL(+) java.lang.String V1_46_0
+***  MODIFIED CLASS: PUBLIC FINAL io.opentelemetry.semconv.ServiceAttributes  (not serializable)
+	===  CLASS FILE FORMAT VERSION: 52.0 <- 52.0
+	+++  NEW FIELD: PUBLIC(+) STATIC(+) FINAL(+) io.opentelemetry.api.common.AttributeKey<java.lang.String> SERVICE_CRITICALITY
++++  NEW CLASS: PUBLIC(+) STATIC(+) FINAL(+) io.opentelemetry.semconv.ServiceAttributes$ServiceCriticalityValues  (not serializable)
+	+++  CLASS FILE FORMAT VERSION: 52.0 <- n.a.
+	+++  NEW SUPERCLASS: java.lang.Object
+	+++  NEW FIELD: PUBLIC(+) STATIC(+) FINAL(+) java.lang.String HIGH
+	+++  NEW FIELD: PUBLIC(+) STATIC(+) FINAL(+) java.lang.String MEDIUM
+	+++  NEW FIELD: PUBLIC(+) STATIC(+) FINAL(+) java.lang.String LOW
+	+++  NEW FIELD: PUBLIC(+) STATIC(+) FINAL(+) java.lang.String CRITICAL

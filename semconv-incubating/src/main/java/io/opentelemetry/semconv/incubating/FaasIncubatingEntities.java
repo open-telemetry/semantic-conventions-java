@@ -10,7 +10,7 @@ package io.opentelemetry.semconv.incubating;
 @SuppressWarnings("unused")
 public final class FaasIncubatingEntities {
   /** A serverless instance. */
-  public static final String FAAS_TYPE = "faas";
+  public static final String FAAS_INSTANCE_TYPE = "faas.instance";
 
   private FaasIncubatingEntities() {}
 }

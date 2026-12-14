@@ -19,6 +19,17 @@ public final class SystemIncubatingMetrics {
   public static final String SYSTEM_CPU_FREQUENCY_DESCRIPTION =
       "Operating frequency of the logical CPU in Hertz.";
 
+  /** Name of the {@code system.cpu.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_CPU_LINUX_PRESSURE_SOME_TIME_NAME =
+      "system.cpu.linux.pressure.some_time";
+
+  /** Unit of the {@code system.cpu.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_CPU_LINUX_PRESSURE_SOME_TIME_UNIT = "s";
+
+  /** Description of the {@code system.cpu.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_CPU_LINUX_PRESSURE_SOME_TIME_DESCRIPTION =
+      "Total time in which at least some runnable tasks were delayed due to a lack of CPU.";
+
   /** Name of the {@code system.cpu.logical.count} metric. */
   public static final String SYSTEM_CPU_LOGICAL_COUNT_NAME = "system.cpu.logical.count";
 
@@ -155,6 +166,39 @@ public final class SystemIncubatingMetrics {
   public static final String SYSTEM_FILESYSTEM_UTILIZATION_DESCRIPTION =
       "Fraction of filesystem bytes used.";
 
+  /** Name of the {@code system.io.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_IO_LINUX_PRESSURE_FULL_TIME_NAME =
+      "system.io.linux.pressure.full_time";
+
+  /** Unit of the {@code system.io.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_IO_LINUX_PRESSURE_FULL_TIME_UNIT = "s";
+
+  /** Description of the {@code system.io.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_IO_LINUX_PRESSURE_FULL_TIME_DESCRIPTION =
+      "Total time in which all non-idle tasks were stalled simultaneously waiting for IO.";
+
+  /** Name of the {@code system.io.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_IO_LINUX_PRESSURE_SOME_TIME_NAME =
+      "system.io.linux.pressure.some_time";
+
+  /** Unit of the {@code system.io.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_IO_LINUX_PRESSURE_SOME_TIME_UNIT = "s";
+
+  /** Description of the {@code system.io.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_IO_LINUX_PRESSURE_SOME_TIME_DESCRIPTION =
+      "Total time in which at least some non-idle tasks were stalled waiting for IO.";
+
+  /** Name of the {@code system.irq.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_IRQ_LINUX_PRESSURE_FULL_TIME_NAME =
+      "system.irq.linux.pressure.full_time";
+
+  /** Unit of the {@code system.irq.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_IRQ_LINUX_PRESSURE_FULL_TIME_UNIT = "s";
+
+  /** Description of the {@code system.irq.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_IRQ_LINUX_PRESSURE_FULL_TIME_DESCRIPTION =
+      "Total time in which all non-idle tasks were stalled due to IRQ or softirq handling.";
+
   /**
    * Name of the {@code system.linux.memory.available} metric.
    *
@@ -223,6 +267,36 @@ public final class SystemIncubatingMetrics {
   public static final String SYSTEM_MEMORY_LINUX_AVAILABLE_DESCRIPTION =
       "An estimate of how much memory is available for starting new applications, without causing swapping.";
 
+  /** Name of the {@code system.memory.linux.buffers} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_BUFFERS_NAME = "system.memory.linux.buffers";
+
+  /** Unit of the {@code system.memory.linux.buffers} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_BUFFERS_UNIT = "By";
+
+  /** Description of the {@code system.memory.linux.buffers} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_BUFFERS_DESCRIPTION =
+      "Memory used by kernel buffers.";
+
+  /** Name of the {@code system.memory.linux.cached} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_CACHED_NAME = "system.memory.linux.cached";
+
+  /** Unit of the {@code system.memory.linux.cached} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_CACHED_UNIT = "By";
+
+  /** Description of the {@code system.memory.linux.cached} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_CACHED_DESCRIPTION =
+      "Memory used by the page cache.";
+
+  /** Name of the {@code system.memory.linux.free} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_FREE_NAME = "system.memory.linux.free";
+
+  /** Unit of the {@code system.memory.linux.free} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_FREE_UNIT = "By";
+
+  /** Description of the {@code system.memory.linux.free} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_FREE_DESCRIPTION =
+      "Physical memory left completely unused by the system, excluding memory used by buffers and the page cache.";
+
   /** Name of the {@code system.memory.linux.hugepages.limit} metric. */
   public static final String SYSTEM_MEMORY_LINUX_HUGEPAGES_LIMIT_NAME =
       "system.memory.linux.hugepages.limit";
@@ -288,6 +362,28 @@ public final class SystemIncubatingMetrics {
   /** Description of the {@code system.memory.linux.hugepages.utilization} metric. */
   public static final String SYSTEM_MEMORY_LINUX_HUGEPAGES_UTILIZATION_DESCRIPTION =
       "Percentage of hugepages in use by state.";
+
+  /** Name of the {@code system.memory.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_PRESSURE_FULL_TIME_NAME =
+      "system.memory.linux.pressure.full_time";
+
+  /** Unit of the {@code system.memory.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_PRESSURE_FULL_TIME_UNIT = "s";
+
+  /** Description of the {@code system.memory.linux.pressure.full_time} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_PRESSURE_FULL_TIME_DESCRIPTION =
+      "Total time in which all non-idle tasks were stalled simultaneously due to a lack of memory.";
+
+  /** Name of the {@code system.memory.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_PRESSURE_SOME_TIME_NAME =
+      "system.memory.linux.pressure.some_time";
+
+  /** Unit of the {@code system.memory.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_PRESSURE_SOME_TIME_UNIT = "s";
+
+  /** Description of the {@code system.memory.linux.pressure.some_time} metric. */
+  public static final String SYSTEM_MEMORY_LINUX_PRESSURE_SOME_TIME_DESCRIPTION =
+      "Total time in which at least some non-idle tasks were stalled due to a lack of memory.";
 
   /** Name of the {@code system.memory.linux.shared} metric. */
   public static final String SYSTEM_MEMORY_LINUX_SHARED_NAME = "system.memory.linux.shared";

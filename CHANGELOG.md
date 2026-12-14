@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Bump to semconv v1.46.0
+  ([#PRNUM](https://github.com/open-telemetry/semantic-conventions-java/pull/PRNUM))
+
 ## Version 1.45.0 (2026-11-02)
 
 * Bump to semconv v1.45.0

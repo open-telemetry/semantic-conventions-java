@@ -280,17 +280,28 @@ public final class NetworkIncubatingAttributes {
       stringKey("network.protocol.version");
 
   /**
-   * <a href="https://wikipedia.org/wiki/Transport_layer">OSI transport layer</a> or <a
-   * href="https://wikipedia.org/wiki/Inter-process_communication">inter-process communication
-   * method</a>.
+   * <a href="https://wikipedia.org/wiki/Transport_layer">OSI transport layer</a>, <a
+   * href="https://www.iana.org/assignments/protocol-numbers">IANA protocol number</a> keyword for
+   * IP packets, or <a href="https://wikipedia.org/wiki/Inter-process_communication">inter-process
+   * communication method</a>.
    *
    * <p>Notes:
    *
    * <p>The value SHOULD be normalized to lowercase.
    *
+   * <p>For IP packets, well-known values are IANA protocol-number keywords, lowercased (<a
+   * href="https://www.iana.org/assignments/protocol-numbers">Assigned Internet Protocol
+   * Numbers</a>) from the IPv4 {@code Protocol} or IPv6 {@code Next Header} field. {@code ipv4} and
+   * {@code ipv6} mean IP-in-IP encapsulation, not {@code network.type}. {@code pipe}, {@code unix},
+   * and {@code quic} are not IANA protocol numbers.
+   *
    * <p>Consider always setting the transport when setting a port number, since a port number is
    * ambiguous without knowing the transport. For example different processes could be listening on
    * TCP port 12345 and UDP port 12345.
+   *
+   * <p>If the instrumentation unwraps IP-in-IP, GRE, or ESP, it SHOULD set {@code
+   * network.transport} to the inner protocol. Otherwise it MAY emit {@code ipv4}, {@code ipv6},
+   * {@code gre}, or {@code esp}.
    *
    * @deprecated deprecated in favor of stable {@link
    *     io.opentelemetry.semconv.NetworkAttributes#NETWORK_TRANSPORT} attribute.
@@ -299,11 +310,24 @@ public final class NetworkIncubatingAttributes {
   public static final AttributeKey<String> NETWORK_TRANSPORT = stringKey("network.transport");
 
   /**
-   * <a href="https://wikipedia.org/wiki/Network_layer">OSI network layer</a> or non-OSI equivalent.
+   * <a href="https://wikipedia.org/wiki/EtherType">EtherType</a> of the observed frame, or <a
+   * href="https://wikipedia.org/wiki/Network_layer">OSI network layer</a> / non-OSI equivalent for
+   * non-Ethernet networks.
    *
    * <p>Notes:
    *
    * <p>The value SHOULD be normalized to lowercase.
+   *
+   * <p>Well-known values are IEEE 802 EtherTypes. See <a
+   * href="https://www.iana.org/assignments/ieee-802-numbers#ieee-802-numbers-1">IANA IEEE 802
+   * Numbers</a>. An EtherType may name an L2 encapsulation ({@code vlan}) or an L3 payload ({@code
+   * ipv4}).
+   *
+   * <p>If the instrumentation unwraps L2 encapsulations ({@code vlan}, {@code qinq}, {@code
+   * macsec}, {@code pbb}), it SHOULD set {@code network.type} to the inner EtherType. Otherwise it
+   * MAY emit the encapsulation type.
+   *
+   * <p>{@code ipv4} and {@code ipv6} here are EtherTypes, not IANA protocol numbers.
    *
    * @deprecated deprecated in favor of stable {@link
    *     io.opentelemetry.semconv.NetworkAttributes#NETWORK_TYPE} attribute.
@@ -449,45 +473,140 @@ public final class NetworkIncubatingAttributes {
     private NetworkIoDirectionIncubatingValues() {}
   }
 
-  /**
-   * Values for {@link #NETWORK_TRANSPORT}.
-   *
-   * @deprecated deprecated in favor of stable {@link
-   *     io.opentelemetry.semconv.NetworkAttributes.NetworkTransportValues}.
-   */
-  @Deprecated
+  /** Values for {@link #NETWORK_TRANSPORT}. */
   public static final class NetworkTransportIncubatingValues {
-    /** TCP */
-    public static final String TCP = "tcp";
+    /** ICMP (IANA protocol 1) */
+    public static final String ICMP = "icmp";
 
-    /** UDP */
-    public static final String UDP = "udp";
+    /** IGMP (IANA protocol 2) */
+    public static final String IGMP = "igmp";
 
-    /** Named or anonymous pipe. */
-    public static final String PIPE = "pipe";
+    /** IPv4 encapsulation / IP-in-IP (IANA protocol 4). */
+    public static final String IPV4 = "ipv4";
 
-    /** UNIX domain socket */
-    public static final String UNIX = "unix";
+    /**
+     * TCP (IANA protocol 6)
+     *
+     * @deprecated deprecated in favor of stable {@link
+     *     io.opentelemetry.semconv.NetworkAttributes.NetworkTransportValues#TCP} value.
+     */
+    @Deprecated public static final String TCP = "tcp";
 
-    /** QUIC */
-    public static final String QUIC = "quic";
+    /**
+     * UDP (IANA protocol 17)
+     *
+     * @deprecated deprecated in favor of stable {@link
+     *     io.opentelemetry.semconv.NetworkAttributes.NetworkTransportValues#UDP} value.
+     */
+    @Deprecated public static final String UDP = "udp";
+
+    /** DCCP (IANA protocol 33) */
+    public static final String DCCP = "dccp";
+
+    /** IPv6 encapsulation (IANA protocol 41). */
+    public static final String IPV6 = "ipv6";
+
+    /** GRE (IANA protocol 47) */
+    public static final String GRE = "gre";
+
+    /** IPsec ESP (IANA protocol 50) */
+    public static final String ESP = "esp";
+
+    /** IPsec AH (IANA protocol 51) */
+    public static final String AH = "ah";
+
+    /** ICMPv6 (IANA protocol 58, keyword IPv6-ICMP) */
+    public static final String IPV6_ICMP = "ipv6-icmp";
+
+    /** EIGRP (IANA protocol 88) */
+    public static final String EIGRP = "eigrp";
+
+    /** OSPF (IANA protocol 89, keyword OSPFIGP) */
+    public static final String OSPFIGP = "ospfigp";
+
+    /** PIM (IANA protocol 103) */
+    public static final String PIM = "pim";
+
+    /** VRRP (IANA protocol 112) */
+    public static final String VRRP = "vrrp";
+
+    /** SCTP (IANA protocol 132) */
+    public static final String SCTP = "sctp";
+
+    /**
+     * Named or anonymous pipe. Not IANA protocol 131 (Private IP Encapsulation within IP).
+     *
+     * @deprecated deprecated in favor of stable {@link
+     *     io.opentelemetry.semconv.NetworkAttributes.NetworkTransportValues#PIPE} value.
+     */
+    @Deprecated public static final String PIPE = "pipe";
+
+    /**
+     * UNIX domain socket
+     *
+     * @deprecated deprecated in favor of stable {@link
+     *     io.opentelemetry.semconv.NetworkAttributes.NetworkTransportValues#UNIX} value.
+     */
+    @Deprecated public static final String UNIX = "unix";
+
+    /**
+     * QUIC transport protocol. Not an IANA protocol number; QUIC typically runs over UDP.
+     *
+     * @deprecated deprecated in favor of stable {@link
+     *     io.opentelemetry.semconv.NetworkAttributes.NetworkTransportValues#QUIC} value.
+     */
+    @Deprecated public static final String QUIC = "quic";
 
     private NetworkTransportIncubatingValues() {}
   }
 
-  /**
-   * Values for {@link #NETWORK_TYPE}.
-   *
-   * @deprecated deprecated in favor of stable {@link
-   *     io.opentelemetry.semconv.NetworkAttributes.NetworkTypeValues}.
-   */
-  @Deprecated
+  /** Values for {@link #NETWORK_TYPE}. */
   public static final class NetworkTypeIncubatingValues {
-    /** IPv4 */
-    public static final String IPV4 = "ipv4";
+    /**
+     * IPv4 (EtherType 0x0800)
+     *
+     * @deprecated deprecated in favor of stable {@link
+     *     io.opentelemetry.semconv.NetworkAttributes.NetworkTypeValues#IPV4} value.
+     */
+    @Deprecated public static final String IPV4 = "ipv4";
 
-    /** IPv6 */
-    public static final String IPV6 = "ipv6";
+    /** Address Resolution Protocol (ARP). EtherType 0x0806. */
+    public static final String ARP = "arp";
+
+    /** Transparent Ethernet Bridging. EtherType 0x6558. */
+    public static final String ETHERNET = "ethernet";
+
+    /** IEEE 802.1Q Customer VLAN Tag (C-Tag). EtherType 0x8100. */
+    public static final String VLAN = "vlan";
+
+    /**
+     * IPv6 (EtherType 0x86DD)
+     *
+     * @deprecated deprecated in favor of stable {@link
+     *     io.opentelemetry.semconv.NetworkAttributes.NetworkTypeValues#IPV6} value.
+     */
+    @Deprecated public static final String IPV6 = "ipv6";
+
+    /** IEEE 802.1ad / 802.1Q Service VLAN Tag (S-Tag). EtherType 0x88A8. */
+    public static final String QINQ = "qinq";
+
+    /** IEEE 802.1AE MACsec. EtherType 0x88E5. */
+    public static final String MACSEC = "macsec";
+
+    /** Provider Backbone Bridging instance tag. EtherType 0x88E7. */
+    public static final String PBB = "pbb";
+
+    /** Multiple VLAN Registration Protocol (MVRP). EtherType 0x88F5. */
+    public static final String MVRP = "mvrp";
+
+    /** Fibre Channel over Ethernet (FCoE). EtherType 0x8906. */
+    public static final String FCOE = "fcoe";
+
+    /** RDMA over Converged Ethernet (RoCE). EtherType 0x8915. */
+    public static final String ROCE = "roce";
+
+    /** Loopback. EtherType 0x9000. */
+    public static final String LOOPBACK = "loopback";
 
     private NetworkTypeIncubatingValues() {}
   }

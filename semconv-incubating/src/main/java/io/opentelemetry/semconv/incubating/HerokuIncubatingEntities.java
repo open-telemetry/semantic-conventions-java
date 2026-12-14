@@ -9,8 +9,8 @@ package io.opentelemetry.semconv.incubating;
 // buildscripts/templates/registry/incubating_java/IncubatingSemanticEntities.java.j2
 @SuppressWarnings("unused")
 public final class HerokuIncubatingEntities {
-  /** <a href="https://devcenter.heroku.com/articles/dyno-metadata">Heroku dyno metadata</a>. */
-  public static final String HEROKU_TYPE = "heroku";
+  /** A Heroku application. Reporting this entity is opt-in. */
+  public static final String HEROKU_APP_TYPE = "heroku.app";
 
   private HerokuIncubatingEntities() {}
 }

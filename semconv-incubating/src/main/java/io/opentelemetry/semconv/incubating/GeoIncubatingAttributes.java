@@ -6,6 +6,7 @@
 package io.opentelemetry.semconv.incubating;
 
 import static io.opentelemetry.api.common.AttributeKey.doubleKey;
+import static io.opentelemetry.api.common.AttributeKey.longKey;
 import static io.opentelemetry.api.common.AttributeKey.stringKey;
 
 import io.opentelemetry.api.common.AttributeKey;
@@ -22,6 +23,20 @@ public final class GeoIncubatingAttributes {
    * alpha2</a>).
    */
   public static final AttributeKey<String> GEO_COUNTRY_ISO_CODE = stringKey("geo.country.iso_code");
+
+  /**
+   * The identifier assigned by the <a href="https://www.geonames.org/">GeoNames</a> database to the
+   * geographic feature associated with the location.
+   *
+   * <p>Notes:
+   *
+   * <p>The value is the integer record identifier from the <a
+   * href="https://download.geonames.org/export/dump/readme.txt">GeoNames database</a>. If the
+   * identifier is unknown, the attribute SHOULD NOT be set. The identifier describes a geographic
+   * feature, such as a city, region, or country, and does not establish the exact physical location
+   * of a device or IP address.
+   */
+  public static final AttributeKey<Long> GEO_GEONAME_ID = longKey("geo.geoname.id");
 
   /** Locality name. Represents the name of a city, town, village, or similar populated place. */
   public static final AttributeKey<String> GEO_LOCALITY_NAME = stringKey("geo.locality.name");

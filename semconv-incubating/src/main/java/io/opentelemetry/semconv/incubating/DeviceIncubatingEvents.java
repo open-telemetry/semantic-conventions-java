@@ -20,8 +20,12 @@ public final class DeviceIncubatingEvents {
    * system (e.g. Android, iOS). The {@code android.app.state} and {@code ios.app.state} fields are
    * mutually exclusive and MUST NOT be used together, each field MUST be used with its
    * corresponding {@code os.name} value.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
-  public static final String DEVICE_APP_LIFECYCLE = "device.app.lifecycle";
+  @Deprecated public static final String DEVICE_APP_LIFECYCLE = "device.app.lifecycle";
 
   private DeviceIncubatingEvents() {}
 }

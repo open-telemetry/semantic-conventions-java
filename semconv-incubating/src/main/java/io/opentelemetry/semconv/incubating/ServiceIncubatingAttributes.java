@@ -21,7 +21,11 @@ public final class ServiceIncubatingAttributes {
    * <p>Application developers are encouraged to set {@code service.criticality} to express the
    * operational importance of their services. Telemetry consumers MAY use this attribute to
    * optimize telemetry collection or improve user experience.
+   *
+   * @deprecated deprecated in favor of stable {@link
+   *     io.opentelemetry.semconv.ServiceAttributes#SERVICE_CRITICALITY} attribute.
    */
+  @Deprecated
   public static final AttributeKey<String> SERVICE_CRITICALITY = stringKey("service.criticality");
 
   /**
@@ -157,7 +161,13 @@ public final class ServiceIncubatingAttributes {
 
   // Enum definitions
 
-  /** Values for {@link #SERVICE_CRITICALITY}. */
+  /**
+   * Values for {@link #SERVICE_CRITICALITY}.
+   *
+   * @deprecated deprecated in favor of stable {@link
+   *     io.opentelemetry.semconv.ServiceAttributes.ServiceCriticalityValues}.
+   */
+  @Deprecated
   public static final class ServiceCriticalityIncubatingValues {
     /**
      * Service is business-critical; downtime directly impacts revenue, user experience, or core

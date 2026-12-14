@@ -298,6 +298,56 @@ public final class K8sIncubatingAttributes {
   public static final AttributeKey<String> K8S_DEPLOYMENT_UID = stringKey("k8s.deployment.uid");
 
   /**
+   * The annotation placed on the HorizontalPodAutoscaler, the {@code <key>} being the annotation
+   * name, the value being the annotation value, even if the value is empty.
+   *
+   * <p>Notes:
+   *
+   * <p>Examples:
+   *
+   * <ul>
+   *   <li>An annotation {@code kubectl.kubernetes.io/last-applied-configuration} with value {@code
+   *       {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler"}} SHOULD be recorded as
+   *       the {@code k8s.hpa.annotation.kubectl.kubernetes.io/last-applied-configuration} attribute
+   *       with the same value.
+   *   <li>An annotation {@code data} with empty string value SHOULD be recorded as the {@code
+   *       k8s.hpa.annotation.data} attribute with value {@code ""}.
+   * </ul>
+   *
+   * <blockquote>
+   * [!WARNING]
+   *
+   * <p>Annotation values are user-defined and may contain sensitive (PII) data.
+   * </blockquote>
+   */
+  public static final AttributeKeyTemplate<String> K8S_HPA_ANNOTATION =
+      stringKeyTemplate("k8s.hpa.annotation");
+
+  /**
+   * The label placed on the HorizontalPodAutoscaler, the {@code <key>} being the label name, the
+   * value being the label value, even if the value is empty.
+   *
+   * <p>Notes:
+   *
+   * <p>Examples:
+   *
+   * <ul>
+   *   <li>A label {@code team} with value {@code checkout} SHOULD be recorded as the {@code
+   *       k8s.hpa.label.team} attribute with value {@code "checkout"}.
+   *   <li>A label {@code data} with empty string value SHOULD be recorded as the {@code
+   *       k8s.hpa.label.data} attribute with value {@code ""}.
+   * </ul>
+   *
+   * <blockquote>
+   * [!WARNING]
+   *
+   * <p>Label values are user-defined and may contain sensitive (PII) data.
+   * </blockquote>
+   */
+  public static final AttributeKeyTemplate<String> K8S_HPA_LABEL =
+      stringKeyTemplate("k8s.hpa.label");
+
+  /**
    * The type of metric source for the horizontal pod autoscaler.
    *
    * <p>Notes:
@@ -316,8 +366,8 @@ public final class K8sIncubatingAttributes {
    *
    * <p>This maps to the {@code apiVersion} field in the {@code scaleTargetRef} of the HPA spec.
    */
-  public static final AttributeKey<String> K8S_HPA_SCALETARGETREF_API_VERSION =
-      stringKey("k8s.hpa.scaletargetref.api_version");
+  public static final AttributeKey<String> K8S_HPA_SCALE_TARGET_REF_API_VERSION =
+      stringKey("k8s.hpa.scale_target_ref.api_version");
 
   /**
    * The kind of the target resource to scale for the HorizontalPodAutoscaler.
@@ -326,8 +376,8 @@ public final class K8sIncubatingAttributes {
    *
    * <p>This maps to the {@code kind} field in the {@code scaleTargetRef} of the HPA spec.
    */
-  public static final AttributeKey<String> K8S_HPA_SCALETARGETREF_KIND =
-      stringKey("k8s.hpa.scaletargetref.kind");
+  public static final AttributeKey<String> K8S_HPA_SCALE_TARGET_REF_KIND =
+      stringKey("k8s.hpa.scale_target_ref.kind");
 
   /**
    * The name of the target resource to scale for the HorizontalPodAutoscaler.
@@ -336,6 +386,33 @@ public final class K8sIncubatingAttributes {
    *
    * <p>This maps to the {@code name} field in the {@code scaleTargetRef} of the HPA spec.
    */
+  public static final AttributeKey<String> K8S_HPA_SCALE_TARGET_REF_NAME =
+      stringKey("k8s.hpa.scale_target_ref.name");
+
+  /**
+   * Deprecated, use {@code k8s.hpa.scale_target_ref.api_version} instead.
+   *
+   * @deprecated Replaced by {@code k8s.hpa.scale_target_ref.api_version}.
+   */
+  @Deprecated
+  public static final AttributeKey<String> K8S_HPA_SCALETARGETREF_API_VERSION =
+      stringKey("k8s.hpa.scaletargetref.api_version");
+
+  /**
+   * Deprecated, use {@code k8s.hpa.scale_target_ref.kind} instead.
+   *
+   * @deprecated Replaced by {@code k8s.hpa.scale_target_ref.kind}.
+   */
+  @Deprecated
+  public static final AttributeKey<String> K8S_HPA_SCALETARGETREF_KIND =
+      stringKey("k8s.hpa.scaletargetref.kind");
+
+  /**
+   * Deprecated, use {@code k8s.hpa.scale_target_ref.name} instead.
+   *
+   * @deprecated Replaced by {@code k8s.hpa.scale_target_ref.name}.
+   */
+  @Deprecated
   public static final AttributeKey<String> K8S_HPA_SCALETARGETREF_NAME =
       stringKey("k8s.hpa.scaletargetref.name");
 
@@ -630,6 +707,21 @@ public final class K8sIncubatingAttributes {
   public static final AttributeKey<String> K8S_PERSISTENTVOLUME_STATUS_PHASE =
       stringKey("k8s.persistentvolume.status.phase");
 
+  /**
+   * The type (volume source) of the PersistentVolume.
+   *
+   * <p>Notes:
+   *
+   * <p>This attribute aligns with the volume source field set in the <a
+   * href="https://kubernetes.io/docs/reference/kubernetes-api/config-and-storage-resources/persistent-volume-v1/#PersistentVolumeSpec">K8s
+   * PersistentVolumeSpec</a>.
+   *
+   * <p>The set of possible values is not limited to those listed here. When another volume source
+   * is used, the exact field name as reported by the Kubernetes API SHOULD be used.
+   */
+  public static final AttributeKey<String> K8S_PERSISTENTVOLUME_TYPE =
+      stringKey("k8s.persistentvolume.type");
+
   /** The UID of the PersistentVolume. */
   public static final AttributeKey<String> K8S_PERSISTENTVOLUME_UID =
       stringKey("k8s.persistentvolume.uid");
@@ -833,6 +925,19 @@ public final class K8sIncubatingAttributes {
    *     io.opentelemetry.semconv.K8sAttributes#K8S_POD_UID} attribute.
    */
   @Deprecated public static final AttributeKey<String> K8S_POD_UID = stringKey("k8s.pod.uid");
+
+  /** The name of the K8s Pod volume. */
+  public static final AttributeKey<String> K8S_POD_VOLUME_NAME = stringKey("k8s.pod.volume.name");
+
+  /**
+   * The type of the K8s Pod volume.
+   *
+   * <p>Notes:
+   *
+   * <p>The volume source declared in the Pod spec, e.g. {@code persistentVolumeClaim}. The type of
+   * the backing PersistentVolume is recorded in {@code k8s.persistentvolume.type}.
+   */
+  public static final AttributeKey<String> K8S_POD_VOLUME_TYPE = stringKey("k8s.pod.volume.type");
 
   /**
    * The annotation placed on the ReplicaSet, the {@code <key>} being the annotation name, the value
@@ -1150,10 +1255,20 @@ public final class K8sIncubatingAttributes {
   public static final AttributeKey<String> K8S_STORAGECLASS_NAME =
       stringKey("k8s.storageclass.name");
 
-  /** The name of the K8s volume. */
+  /**
+   * Deprecated, use {@code k8s.pod.volume.name} instead.
+   *
+   * @deprecated Replaced by {@code k8s.pod.volume.name}.
+   */
+  @Deprecated
   public static final AttributeKey<String> K8S_VOLUME_NAME = stringKey("k8s.volume.name");
 
-  /** The type of the K8s volume. */
+  /**
+   * Deprecated, use {@code k8s.pod.volume.type} instead.
+   *
+   * @deprecated Replaced by {@code k8s.pod.volume.type}.
+   */
+  @Deprecated
   public static final AttributeKey<String> K8S_VOLUME_TYPE = stringKey("k8s.volume.type");
 
   // Enum definitions
@@ -1300,6 +1415,33 @@ public final class K8sIncubatingAttributes {
     private K8sPersistentvolumeStatusPhaseIncubatingValues() {}
   }
 
+  /** Values for {@link #K8S_PERSISTENTVOLUME_TYPE}. */
+  public static final class K8sPersistentvolumeTypeIncubatingValues {
+    /** A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#csi">CSI</a> volume */
+    public static final String CSI = "csi";
+
+    /** A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#local">local</a> volume */
+    public static final String LOCAL = "local";
+
+    /**
+     * A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#hostpath">hostPath</a> volume
+     */
+    public static final String HOST_PATH = "hostPath";
+
+    /** An <a href="https://kubernetes.io/docs/concepts/storage/volumes/#nfs">nfs</a> volume */
+    public static final String NFS = "nfs";
+
+    /** An <a href="https://kubernetes.io/docs/concepts/storage/volumes/#iscsi">iscsi</a> volume */
+    public static final String ISCSI = "iscsi";
+
+    /**
+     * A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#fc">fibre channel</a> volume
+     */
+    public static final String FC = "fc";
+
+    private K8sPersistentvolumeTypeIncubatingValues() {}
+  }
+
   /** Values for {@link #K8S_PERSISTENTVOLUMECLAIM_STATUS_PHASE}. */
   public static final class K8sPersistentvolumeclaimStatusPhaseIncubatingValues {
     /** The claim is bound to a volume. */
@@ -1376,6 +1518,47 @@ public final class K8sIncubatingAttributes {
     private K8sPodStatusReasonIncubatingValues() {}
   }
 
+  /** Values for {@link #K8S_POD_VOLUME_TYPE}. */
+  public static final class K8sPodVolumeTypeIncubatingValues {
+    /**
+     * A <a
+     * href="https://kubernetes.io/docs/concepts/storage/volumes/#persistentvolumeclaim">persistentVolumeClaim</a>
+     * volume
+     */
+    public static final String PERSISTENT_VOLUME_CLAIM = "persistentVolumeClaim";
+
+    /**
+     * A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#configmap">configMap</a>
+     * volume
+     */
+    public static final String CONFIG_MAP = "configMap";
+
+    /**
+     * A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#downwardapi">downwardAPI</a>
+     * volume
+     */
+    public static final String DOWNWARD_API = "downwardAPI";
+
+    /**
+     * An <a href="https://kubernetes.io/docs/concepts/storage/volumes/#emptydir">emptyDir</a>
+     * volume
+     */
+    public static final String EMPTY_DIR = "emptyDir";
+
+    /** A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#secret">secret</a> volume */
+    public static final String SECRET = "secret";
+
+    /**
+     * A <a href="https://kubernetes.io/docs/concepts/storage/volumes/#local">local</a> volume
+     *
+     * @deprecated {@code local} is a PersistentVolume source, not a Pod volume source. Use {@code
+     *     k8s.persistentvolume.type} with the value {@code local} instead.
+     */
+    @Deprecated public static final String LOCAL = "local";
+
+    private K8sPodVolumeTypeIncubatingValues() {}
+  }
+
   /** Values for {@link #K8S_SERVICE_ENDPOINT_ADDRESS_TYPE}. */
   public static final class K8sServiceEndpointAddressTypeIncubatingValues {
     /** IPv4 address type */
@@ -1421,7 +1604,12 @@ public final class K8sIncubatingAttributes {
     private K8sServiceTypeIncubatingValues() {}
   }
 
-  /** Values for {@link #K8S_VOLUME_TYPE}. */
+  /**
+   * Values for {@link #K8S_VOLUME_TYPE}
+   *
+   * @deprecated Replaced by {@code k8s.pod.volume.type}.
+   */
+  @Deprecated
   public static final class K8sVolumeTypeIncubatingValues {
     /**
      * A <a

@@ -56,8 +56,7 @@ public final class HttpAttributes {
    * convention defines "known" methods as the ones listed in <a
    * href="https://www.rfc-editor.org/rfc/rfc9110.html#name-methods">RFC9110</a>, the PATCH method
    * defined in <a href="https://www.rfc-editor.org/rfc/rfc5789.html">RFC5789</a> and the QUERY
-   * method defined in <a
-   * href="https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/?include_text=1">httpbis-safe-method-w-body</a>.
+   * method defined in <a href="https://www.rfc-editor.org/rfc/rfc10008.html">RFC10008</a>.
    *
    * <p>If the HTTP request method is not known to instrumentation, it MUST set the {@code
    * http.request.method} attribute to {@code _OTHER}.
@@ -188,6 +187,9 @@ public final class HttpAttributes {
 
     /** TRACE method. */
     public static final String TRACE = "TRACE";
+
+    /** QUERY method. */
+    public static final String QUERY = "QUERY";
 
     /** Any HTTP method that the instrumentation has no prior knowledge of. */
     public static final String OTHER = "_OTHER";
