@@ -25,13 +25,23 @@ public final class BrowserIncubatingAttributes {
    * <p>This value is intended to be taken from the <a
    * href="https://wicg.github.io/ua-client-hints/#interface">UA client hints API</a> ({@code
    * navigator.userAgentData.brands}).
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<List<String>> BROWSER_BRANDS = stringArrayKey("browser.brands");
 
   /**
    * Absolute URL of the current browser document according to <a
    * href="https://www.rfc-editor.org/rfc/rfc3986">RFC3986</a>.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> BROWSER_DOCUMENT_URL_FULL =
       stringKey("browser.document.url.full");
 
@@ -41,7 +51,12 @@ public final class BrowserIncubatingAttributes {
    * <p>Notes:
    *
    * <p>This value is intended to be taken from the Navigator API {@code navigator.language}.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> BROWSER_LANGUAGE = stringKey("browser.language");
 
   /**
@@ -52,7 +67,12 @@ public final class BrowserIncubatingAttributes {
    * <p>This value is intended to be taken from the <a
    * href="https://wicg.github.io/ua-client-hints/#interface">UA client hints API</a> ({@code
    * navigator.userAgentData.mobile}). If unavailable, this attribute SHOULD be left unset.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<Boolean> BROWSER_MOBILE = booleanKey("browser.mobile");
 
   /**
@@ -70,20 +90,44 @@ public final class BrowserIncubatingAttributes {
    * <a href="./os.md">{@code os.type} and {@code os.name} attributes</a>. However, for consistency,
    * the values in the {@code browser.platform} attribute should capture the exact value that the
    * user agent provides.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> BROWSER_PLATFORM = stringKey("browser.platform");
 
   /**
    * The delta between the current value and the last-reported value. See <a
    * href="https://github.com/GoogleChrome/web-vitals?tab=readme-ov-file#report-only-the-delta-of-changes">delta</a>.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<Double> BROWSER_WEB_VITAL_DELTA =
       doubleKey("browser.web_vital.delta");
 
-  /** A unique ID representing this particular metric instance. */
+  /**
+   * A unique ID representing this particular metric instance.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
+   */
+  @Deprecated
   public static final AttributeKey<String> BROWSER_WEB_VITAL_ID = stringKey("browser.web_vital.id");
 
-  /** Name of the web vital. */
+  /**
+   * Name of the web vital.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
+   */
+  @Deprecated
   public static final AttributeKey<String> BROWSER_WEB_VITAL_NAME =
       stringKey("browser.web_vital.name");
 
@@ -91,24 +135,48 @@ public final class BrowserIncubatingAttributes {
    * The type of navigation, as reported by the <a
    * href="https://developer.mozilla.org/docs/Web/API/PerformanceNavigationTiming/type">Navigation
    * Timing API</a>, with additional values reported by the web-vitals library.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> BROWSER_WEB_VITAL_NAVIGATION_TYPE =
       stringKey("browser.web_vital.navigation_type");
 
   /**
    * The rating of the web vital value against the "good", "needs improvement", and "poor"
    * thresholds defined for the metric.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> BROWSER_WEB_VITAL_RATING =
       stringKey("browser.web_vital.rating");
 
-  /** Value of the web vital. */
+  /**
+   * Value of the web vital.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
+   */
+  @Deprecated
   public static final AttributeKey<Double> BROWSER_WEB_VITAL_VALUE =
       doubleKey("browser.web_vital.value");
 
   // Enum definitions
 
-  /** Values for {@link #BROWSER_WEB_VITAL_NAME}. */
+  /**
+   * Values for {@link #BROWSER_WEB_VITAL_NAME}
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
+   */
+  @Deprecated
   public static final class BrowserWebVitalNameIncubatingValues {
     /** Cumulative Layout Shift. See <a href="https://web.dev/articles/cls">cls</a>. */
     public static final String CLS = "cls";
@@ -136,7 +204,14 @@ public final class BrowserIncubatingAttributes {
     private BrowserWebVitalNameIncubatingValues() {}
   }
 
-  /** Values for {@link #BROWSER_WEB_VITAL_NAVIGATION_TYPE}. */
+  /**
+   * Values for {@link #BROWSER_WEB_VITAL_NAVIGATION_TYPE}
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
+   */
+  @Deprecated
   public static final class BrowserWebVitalNavigationTypeIncubatingValues {
     /**
      * Navigation started by clicking a link, entering a URL, form submission, or a script
@@ -162,7 +237,14 @@ public final class BrowserIncubatingAttributes {
     private BrowserWebVitalNavigationTypeIncubatingValues() {}
   }
 
-  /** Values for {@link #BROWSER_WEB_VITAL_RATING}. */
+  /**
+   * Values for {@link #BROWSER_WEB_VITAL_RATING}
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
+   */
+  @Deprecated
   public static final class BrowserWebVitalRatingIncubatingValues {
     /** The metric value is within the "good" threshold. */
     public static final String GOOD = "good";

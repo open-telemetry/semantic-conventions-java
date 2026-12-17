@@ -12,8 +12,12 @@ public final class BrowserIncubatingEvents {
   /**
    * This event describes the website performance metrics introduced by Google, See <a
    * href="https://web.dev/vitals">web vitals</a>.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
-  public static final String BROWSER_WEB_VITAL = "browser.web_vital";
+  @Deprecated public static final String BROWSER_WEB_VITAL = "browser.web_vital";
 
   private BrowserIncubatingEvents() {}
 }

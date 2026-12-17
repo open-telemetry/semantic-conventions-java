@@ -18,8 +18,5 @@ public final class AwsIncubatingEntities {
   /** A running AWS Elastic Container Service (ECS) task. */
   public static final String AWS_ECS_TASK_TYPE = "aws.ecs.task";
 
-  /** Entities used by AWS Elastic Kubernetes Service (EKS). */
-  public static final String AWS_EKS_TYPE = "aws.eks";
-
   private AwsIncubatingEntities() {}
 }

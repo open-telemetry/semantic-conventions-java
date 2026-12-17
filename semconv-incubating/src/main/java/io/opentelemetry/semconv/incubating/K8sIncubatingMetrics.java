@@ -1445,6 +1445,16 @@ public final class K8sIncubatingMetrics {
   /** Description of the {@code k8s.pod.filesystem.capacity} metric. */
   public static final String K8S_POD_FILESYSTEM_CAPACITY_DESCRIPTION = "Pod filesystem capacity.";
 
+  /** Name of the {@code k8s.pod.filesystem.inode.used} metric. */
+  public static final String K8S_POD_FILESYSTEM_INODE_USED_NAME = "k8s.pod.filesystem.inode.used";
+
+  /** Unit of the {@code k8s.pod.filesystem.inode.used} metric. */
+  public static final String K8S_POD_FILESYSTEM_INODE_USED_UNIT = "{inode}";
+
+  /** Description of the {@code k8s.pod.filesystem.inode.used} metric. */
+  public static final String K8S_POD_FILESYSTEM_INODE_USED_DESCRIPTION =
+      "The inodes used by the Pod's ephemeral storage.";
+
   /** Name of the {@code k8s.pod.filesystem.usage} metric. */
   public static final String K8S_POD_FILESYSTEM_USAGE_NAME = "k8s.pod.filesystem.usage";
 

@@ -175,7 +175,7 @@ public final class OtelIncubatingMetrics {
 
   /** Description of the {@code otel.sdk.processor.log.queue.capacity} metric. */
   public static final String OTEL_SDK_PROCESSOR_LOG_QUEUE_CAPACITY_DESCRIPTION =
-      "The maximum number of log records the queue of a given instance of an SDK Log Record processor can hold.";
+      "The maximum number of log records the queue of a given instance of an SDK log processor can hold.";
 
   /** Name of the {@code otel.sdk.processor.log.queue.size} metric. */
   public static final String OTEL_SDK_PROCESSOR_LOG_QUEUE_SIZE_NAME =

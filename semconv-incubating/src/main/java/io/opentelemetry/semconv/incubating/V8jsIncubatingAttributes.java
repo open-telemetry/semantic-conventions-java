@@ -107,7 +107,14 @@ public final class V8jsIncubatingAttributes {
     public static final String TCPSERVERWRAP = "TCPServerWrap";
 
     /** Active TCP connections. */
-    public static final String TCPWRAP = "TCPWrap";
+    public static final String TCPSOCKETWRAP = "TCPSocketWrap";
+
+    /**
+     * Deprecated. Use {@code TCPSocketWrap} instead.
+     *
+     * @deprecated Replaced by {@code tcpsocketwrap}.
+     */
+    @Deprecated public static final String TCPWRAP = "TCPWrap";
 
     /** Active {@code setTimeout} or {@code setInterval} timers. */
     public static final String TIMEOUT = "Timeout";
