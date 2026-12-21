@@ -14,6 +14,17 @@ import io.opentelemetry.api.common.AttributeKey;
 @SuppressWarnings("unused")
 public final class ServiceAttributes {
   /**
+   * The operational criticality of the service.
+   *
+   * <p>Notes:
+   *
+   * <p>Application developers are encouraged to set {@code service.criticality} to express the
+   * operational importance of their services. Telemetry consumers MAY use this attribute to
+   * optimize telemetry collection or improve user experience.
+   */
+  public static final AttributeKey<String> SERVICE_CRITICALITY = stringKey("service.criticality");
+
+  /**
    * The string ID of the service instance.
    *
    * <p>Notes:
@@ -82,6 +93,27 @@ public final class ServiceAttributes {
    * The version string of the service component. The format is not defined by these conventions.
    */
   public static final AttributeKey<String> SERVICE_VERSION = stringKey("service.version");
+
+  // Enum definition
+  /** Values for {@link #SERVICE_CRITICALITY}. */
+  public static final class ServiceCriticalityValues {
+    /**
+     * Service is business-critical; downtime directly impacts revenue, user experience, or core
+     * functionality.
+     */
+    public static final String CRITICAL = "critical";
+
+    /** Service is important but has degradation tolerance or fallback mechanisms. */
+    public static final String HIGH = "high";
+
+    /** Service provides supplementary functionality; degradation has limited user impact. */
+    public static final String MEDIUM = "medium";
+
+    /** Service is non-essential to core operations; used for background tasks or internal tools. */
+    public static final String LOW = "low";
+
+    private ServiceCriticalityValues() {}
+  }
 
   private ServiceAttributes() {}
 }

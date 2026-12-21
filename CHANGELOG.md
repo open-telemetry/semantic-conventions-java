@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Bump to semconv v1.46.0
+  ([#618](https://github.com/open-telemetry/semantic-conventions-java/pull/618))
+
 ## Version 1.45.0 (2026-11-02)
 
 * Bump to semconv v1.45.0

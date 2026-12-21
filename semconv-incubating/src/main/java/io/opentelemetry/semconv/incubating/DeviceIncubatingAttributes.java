@@ -43,8 +43,12 @@ public final class DeviceIncubatingAttributes {
    * <p>See <a href="/docs/registry/attributes/app.md#app-installation-id">{@code
    * app.installation.id}</a> for a more privacy-preserving alternative.
    * </blockquote>
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
-  public static final AttributeKey<String> DEVICE_ID = stringKey("device.id");
+  @Deprecated public static final AttributeKey<String> DEVICE_ID = stringKey("device.id");
 
   /**
    * The name of the device manufacturer
@@ -54,7 +58,12 @@ public final class DeviceIncubatingAttributes {
    * <p>The Android OS provides this field via <a
    * href="https://developer.android.com/reference/android/os/Build#MANUFACTURER">Build</a>. iOS
    * apps SHOULD hardcode the value {@code Apple}.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> DEVICE_MANUFACTURER = stringKey("device.manufacturer");
 
   /**
@@ -64,7 +73,12 @@ public final class DeviceIncubatingAttributes {
    *
    * <p>It's recommended this value represents a machine-readable version of the model identifier
    * rather than the market or consumer-friendly name of the device.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> DEVICE_MODEL_IDENTIFIER =
       stringKey("device.model.identifier");
 
@@ -75,7 +89,12 @@ public final class DeviceIncubatingAttributes {
    *
    * <p>It's recommended this value represents a human-readable version of the device model rather
    * than a machine-readable alternative.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
+  @Deprecated
   public static final AttributeKey<String> DEVICE_MODEL_NAME = stringKey("device.model.name");
 
   // Enum definitions

@@ -103,8 +103,7 @@ public final class HttpIncubatingAttributes {
    * convention defines "known" methods as the ones listed in <a
    * href="https://www.rfc-editor.org/rfc/rfc9110.html#name-methods">RFC9110</a>, the PATCH method
    * defined in <a href="https://www.rfc-editor.org/rfc/rfc5789.html">RFC5789</a> and the QUERY
-   * method defined in <a
-   * href="https://datatracker.ietf.org/doc/draft-ietf-httpbis-safe-method-w-body/?include_text=1">httpbis-safe-method-w-body</a>.
+   * method defined in <a href="https://www.rfc-editor.org/rfc/rfc10008.html">RFC10008</a>.
    *
    * <p>If the HTTP request method is not known to instrumentation, it MUST set the {@code
    * http.request.method} attribute to {@code _OTHER}.
@@ -377,90 +376,46 @@ public final class HttpIncubatingAttributes {
     private HttpFlavorIncubatingValues() {}
   }
 
-  /** Values for {@link #HTTP_REQUEST_METHOD}. */
+  /**
+   * Values for {@link #HTTP_REQUEST_METHOD}.
+   *
+   * @deprecated deprecated in favor of stable {@link
+   *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues}.
+   */
+  @Deprecated
   public static final class HttpRequestMethodIncubatingValues {
-    /**
-     * CONNECT method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#CONNECT} value.
-     */
-    @Deprecated public static final String CONNECT = "CONNECT";
+    /** CONNECT method. */
+    public static final String CONNECT = "CONNECT";
 
-    /**
-     * DELETE method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#DELETE} value.
-     */
-    @Deprecated public static final String DELETE = "DELETE";
+    /** DELETE method. */
+    public static final String DELETE = "DELETE";
 
-    /**
-     * GET method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#GET} value.
-     */
-    @Deprecated public static final String GET = "GET";
+    /** GET method. */
+    public static final String GET = "GET";
 
-    /**
-     * HEAD method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#HEAD} value.
-     */
-    @Deprecated public static final String HEAD = "HEAD";
+    /** HEAD method. */
+    public static final String HEAD = "HEAD";
 
-    /**
-     * OPTIONS method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#OPTIONS} value.
-     */
-    @Deprecated public static final String OPTIONS = "OPTIONS";
+    /** OPTIONS method. */
+    public static final String OPTIONS = "OPTIONS";
 
-    /**
-     * PATCH method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#PATCH} value.
-     */
-    @Deprecated public static final String PATCH = "PATCH";
+    /** PATCH method. */
+    public static final String PATCH = "PATCH";
 
-    /**
-     * POST method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#POST} value.
-     */
-    @Deprecated public static final String POST = "POST";
+    /** POST method. */
+    public static final String POST = "POST";
 
-    /**
-     * PUT method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#PUT} value.
-     */
-    @Deprecated public static final String PUT = "PUT";
+    /** PUT method. */
+    public static final String PUT = "PUT";
 
-    /**
-     * TRACE method.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#TRACE} value.
-     */
-    @Deprecated public static final String TRACE = "TRACE";
+    /** TRACE method. */
+    public static final String TRACE = "TRACE";
 
     /** QUERY method. */
     public static final String QUERY = "QUERY";
 
-    /**
-     * Any HTTP method that the instrumentation has no prior knowledge of.
-     *
-     * @deprecated deprecated in favor of stable {@link
-     *     io.opentelemetry.semconv.HttpAttributes.HttpRequestMethodValues#OTHER} value.
-     */
-    @Deprecated public static final String OTHER = "_OTHER";
+    /** Any HTTP method that the instrumentation has no prior knowledge of. */
+    public static final String OTHER = "_OTHER";
 
     private HttpRequestMethodIncubatingValues() {}
   }

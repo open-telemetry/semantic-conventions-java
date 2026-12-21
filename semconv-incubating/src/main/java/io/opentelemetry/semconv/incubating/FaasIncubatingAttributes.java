@@ -16,9 +16,12 @@ import io.opentelemetry.api.common.AttributeKey;
 @SuppressWarnings("unused")
 public final class FaasIncubatingAttributes {
   /**
-   * A boolean that is true if the serverless function is executed for the first time (aka
-   * cold-start).
+   * Whether this invocation is the first execution of the function in a fresh/new instance (aka
+   * cold start).
+   *
+   * @deprecated Replaced by {@code faas.invocation.cold_start}.
    */
+  @Deprecated
   public static final AttributeKey<Boolean> FAAS_COLDSTART = booleanKey("faas.coldstart");
 
   /**
@@ -61,8 +64,29 @@ public final class FaasIncubatingAttributes {
    * <ul>
    *   <li><strong>AWS Lambda:</strong> Use the (full) log stream name.
    * </ul>
+   *
+   * @deprecated Replaced by {@code faas.instance.id}.
    */
-  public static final AttributeKey<String> FAAS_INSTANCE = stringKey("faas.instance");
+  @Deprecated public static final AttributeKey<String> FAAS_INSTANCE = stringKey("faas.instance");
+
+  /**
+   * The execution environment ID as a string, that will be potentially reused for other invocations
+   * to the same function/function version.
+   *
+   * <p>Notes:
+   *
+   * <ul>
+   *   <li><strong>AWS Lambda:</strong> Use the (full) log stream name.
+   * </ul>
+   */
+  public static final AttributeKey<String> FAAS_INSTANCE_ID = stringKey("faas.instance.id");
+
+  /**
+   * Whether this invocation is the first execution of the function in a fresh/new instance (aka
+   * cold start).
+   */
+  public static final AttributeKey<Boolean> FAAS_INVOCATION_COLD_START =
+      booleanKey("faas.invocation.cold_start");
 
   /** The invocation ID of the current function invocation. */
   public static final AttributeKey<String> FAAS_INVOCATION_ID = stringKey("faas.invocation.id");

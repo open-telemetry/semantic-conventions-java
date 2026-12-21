@@ -220,7 +220,7 @@ public final class SystemIncubatingAttributes {
      * free.
      *
      * @deprecated Removed, report memory usage with the {@code used} and {@code available} states
-     *     instead.
+     *     instead, or the Linux-specific {@code system.memory.linux.free} metric.
      */
     @Deprecated public static final String FREE = "free";
 
@@ -236,7 +236,7 @@ public final class SystemIncubatingAttributes {
      * buffers.
      *
      * @deprecated Removed, report memory usage with the {@code used} and {@code available} states
-     *     instead.
+     *     instead, or the Linux-specific {@code system.memory.linux.buffers} metric.
      */
     @Deprecated public static final String BUFFERS = "buffers";
 
@@ -244,7 +244,7 @@ public final class SystemIncubatingAttributes {
      * cached.
      *
      * @deprecated Removed, report memory usage with the {@code used} and {@code available} states
-     *     instead.
+     *     instead, or the Linux-specific {@code system.memory.linux.cached} metric.
      */
     @Deprecated public static final String CACHED = "cached";
 

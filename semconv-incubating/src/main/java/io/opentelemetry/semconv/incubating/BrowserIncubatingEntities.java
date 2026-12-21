@@ -10,14 +10,13 @@ package io.opentelemetry.semconv.incubating;
 @SuppressWarnings("unused")
 public final class BrowserIncubatingEntities {
   /**
-   * The web browser in which the application represented by the resource is running. The {@code
-   * browser.*} attributes MUST be used only for resources that represent applications running in a
-   * web browser (regardless of whether running on a mobile or desktop device).
+   * The web page document loaded in the browser.
+   *
+   * @deprecated Moved to the <a
+   *     href="https://github.com/open-telemetry/semantic-conventions-client-side">OpenTelemetry
+   *     Client-Side semantic conventions repository</a>.
    */
-  public static final String BROWSER_TYPE = "browser";
-
-  /** The web page document loaded in the browser. */
-  public static final String BROWSER_DOCUMENT_TYPE = "browser.document";
+  @Deprecated public static final String BROWSER_DOCUMENT_TYPE = "browser.document";
 
   private BrowserIncubatingEntities() {}
 }

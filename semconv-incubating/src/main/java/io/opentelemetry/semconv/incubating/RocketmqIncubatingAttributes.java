@@ -44,7 +44,11 @@ public final class RocketmqIncubatingAttributes {
   /** The secondary classifier of message besides topic. */
   public static final AttributeKey<String> ROCKETMQ_MESSAGE_TAG = stringKey("rocketmq.message.tag");
 
-  /** Type of message. */
+  /**
+   * The <a
+   * href="https://github.com/apache/rocketmq-apis/blob/da7c0b23cc43df7947ba9a308c51dd6e73e057fb/apache/rocketmq/v2/definition.proto#L135-L155">message
+   * type</a> as classified by RocketMQ.
+   */
   public static final AttributeKey<String> ROCKETMQ_MESSAGE_TYPE =
       stringKey("rocketmq.message.type");
 
@@ -77,6 +81,12 @@ public final class RocketmqIncubatingAttributes {
 
     /** Transaction message */
     public static final String TRANSACTION = "transaction";
+
+    /** Lite message */
+    public static final String LITE = "lite";
+
+    /** Priority message */
+    public static final String PRIORITY = "priority";
 
     private RocketmqMessageTypeIncubatingValues() {}
   }

@@ -106,6 +106,16 @@ public final class GoIncubatingMetrics {
   /** Description of the {@code go.memory.used} metric. */
   public static final String GO_MEMORY_USED_DESCRIPTION = "Memory used by the Go runtime.";
 
+  /** Name of the {@code go.mutex.wait.time} metric. */
+  public static final String GO_MUTEX_WAIT_TIME_NAME = "go.mutex.wait.time";
+
+  /** Unit of the {@code go.mutex.wait.time} metric. */
+  public static final String GO_MUTEX_WAIT_TIME_UNIT = "s";
+
+  /** Description of the {@code go.mutex.wait.time} metric. */
+  public static final String GO_MUTEX_WAIT_TIME_DESCRIPTION =
+      "Approximate cumulative time goroutines have spent blocked on a `sync.Mutex`, `sync.RWMutex`, or runtime-internal lock.";
+
   /** Name of the {@code go.processor.limit} metric. */
   public static final String GO_PROCESSOR_LIMIT_NAME = "go.processor.limit";
 
